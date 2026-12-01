@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS Robotics | Robot Management System</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon"><i class="fa-solid fa-robot"></i></div>
+        <div>
+          <h2>NEXUS</h2>
+          <span>ROBOTICS SYSTEM</span>
+        </div>
+      </div>
+
+      <div class="nav-label">MAIN MENU</div>
+      <nav>
+        <button class="nav-link active" data-page="dashboard">
+          <i class="fa-solid fa-grid-2"></i> Dashboard
+        </button>
+        <button class="nav-link" data-page="controller">
+          <i class="fa-solid fa-gamepad"></i> Robot Controller
+        </button>
+        <button class="nav-link" data-page="camera">
+          <i class="fa-solid fa-camera"></i> Camera Monitoring
+        </button>
+        <button class="nav-link" data-page="settings">
+          <i class="fa-solid fa-gear"></i> Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <span class="connection-dot" id="sideDot"></span>
+          <div>
+            <strong id="sideConnection">Disconnected</strong>
+            <small>ESP32 Connection</small>
+          </div>
+        </div>
+        <div class="sidebar-footer">NEXUS Robotics © 2026</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p>Robot Management System</p>
+        </div>
+        <div class="topbar-right">
+          <span class="status-pill" id="connectionStatus">
+            <span class="connection-dot"></span> Disconnected
+          </span>
+          <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+          <div class="welcome">
+            <div>
+              <span class="eyebrow">CONTROL CENTER</span>
+              <h2>Welcome to NEXUS Robotics</h2>
+              <p>Monitor and manage your robot from one place.</p>
+            </div>
+            <div class="welcome-icon"><i class="fa-solid fa-robot"></i></div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-wifi"></i></div>
+              <span>Robot Connection</span>
+              <h3 id="dashboardConnection">Offline</h3>
+              <small>ESP32 main controller</small>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-camera"></i></div>
+              <span>Camera Status</span>
+              <h3 id="dashboardCamera">Not connected</h3>
+              <small>ESP32-CAM</small>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-gauge-high"></i></div>
+              <span>Motor Speed</span>
+              <h3 id="dashboardSpeed">0%</h3>
+              <small>Current speed setting</small>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fa-solid fa-volume-high"></i></div>
+              <span>Audio System</span>
+              <h3 id="dashboardAudio">OFF</h3>
+              <small>DFPlayer Mini</small>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Quick Control</h3>
+                  <p>Access your robot controls</p>
+                </div>
+                <i class="fa-solid fa-sliders"></i>
+              </div>
+              <div class="quick-actions">
+                <button class="quick-btn" data-goto="controller">
+                  <i class="fa-solid fa-gamepad"></i>
+                  <span>Robot Controller</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="quick-btn" data-goto="camera">
+                  <i class="fa-solid fa-video"></i>
+                  <span>Camera Monitoring</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading">
+                <div>
+                  <h3>Robot Information</h3>
+                  <p>Hardware configuration</p>
+                </div>
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div class="info-list">
+                <div><span>Main Controller</span><strong>ESP32</strong></div>
+                <div><span>Motor Driver</span><strong>L298N</strong></div>
+                <div><span>Motors</span><strong>2 DC Motors</strong></div>
+                <div><span>Camera</span><strong>ESP32-CAM</strong></div>
+                <div><span>Audio</span><strong>DFPlayer Mini</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROBOT CONTROLLER -->
+        <section class="page" id="controller">
+          <div class="section-intro">
+            <span class="eyebrow">ROBOT CONTROL</span>
+            <h2>Robot Controller</h2>
+            <p>Control robot movement and audio independently.</p>
+          </div>
+
+          <div class="controller-grid">
+
+            <!-- MOVEMENT -->
+            <div class="panel movement-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3><i class="fa-solid fa-gamepad blue-text"></i> Movement Controller</h3>
+                  <p>Virtual analog joystick</p>
+                </div>
+                <span class="mini-status" id="movementStatus">STOPPED</span>
+              </div>
+
+              <div class="joystick-area">
+                <div class="joystick-base" id="joystick">
+                  <div class="joystick-direction up"><i class="fa-solid fa-chevron-up"></i></div>
+                  <div class="joystick-direction down"><i class="fa-solid fa-chevron-down"></i></div>
+                  <div class="joystick-direction left"><i class="fa-solid fa-chevron-left"></i></div>
+                  <div class="joystick-direction right"><i class="fa-solid fa-chevron-right"></i></div>
+                  <div class="joystick-knob" id="joystickKnob">
+                    <i class="fa-solid fa-arrows-up-down-left-right"></i>
+                  </div>
+                </div>
+              </div>
+
+              <p class="joystick-help">Drag the joystick to move the robot. Release to stop.</p>
+
+              <div class="speed-heading">
+                <label for="speedSlider">Motor Speed</label>
+                <strong id="speedValue">50%</strong>
+              </div>
+              <input type="range" id="speedSlider" min="0" max="100" value="50">
+              <div class="range-labels"><span>0%</span><span>100%</span></div>
+
+              <button class="emergency-btn" id="emergencyBtn">
+                <i class="fa-solid fa-hand"></i> EMERGENCY STOP
+              </button>
+              <p class="control-note">Emergency Stop sends a stop command to the ESP32. It is not a physical power cutoff.</p>
+            </div>
+
+            <!-- AUDIO -->
+            <div class="panel audio-panel">
+              <div class="panel-heading">
+                <div>
+                  <h3><i class="fa-solid fa-volume-high green-text"></i> Audio Controller</h3>
+                  <p>DFPlayer Mini · MP3 Speaker</p>
+                </div>
+                <span class="mini-status" id="audioStatus">OFF</span>
+              </div>
+
+              <div class="audio-display">
+                <div class="audio-art"><i class="fa-solid fa-music"></i></div>
+                <h3 id="trackName">NEXUS Audio Player</h3>
+                <p id="trackNumber">Select a track to play</p>
+              </div>
+
+              <div class="audio-power-row">
+                <span><i class="fa-solid fa-power-off"></i> Audio System</span>
+                <button class="toggle-btn" id="audioToggle" aria-label="Toggle audio system">
+                  <span></span>
+                </button>
+              </div>
+
+              <div class="audio-controls">
+                <button class="audio-control-btn" id="previousTrack" aria-label="Previous track">
+                  <i class="fa-solid fa-backward-step"></i>
+                </button>
+                <button class="audio-control-btn play-btn" id="playPause" aria-label="Play">
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="audio-control-btn" id="nextTrack" aria-label="Next track">
+                  <i class="fa-solid fa-forward-step"></i>
+                </button>
+              </div>
+
+              <div class="volume-section">
+                <div class="speed-heading">
+                  <label for="volumeSlider"><i class="fa-solid fa-volume-low"></i> Volume</label>
+                  <strong id="volumeValue">20</strong>
+                </div>
+                <input type="range" id="volumeSlider" min="0" max="30" value="20">
+                <div class="range-labels"><span>Mute</span><span>Maximum</span></div>
+              </div>
+
+              <div class="track-list">
+                <h4>Voice & Sound Library</h4>
+                <button class="track-item" data-track="1">
+                  <span class="track-number">01</span>
+                  <span><strong>Welcome</strong><small>Welcome message</small></span>
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="track-item" data-track="2">
+                  <span class="track-number">02</span>
+                  <span><strong>Robot Starting</strong><small>Startup sound</small></span>
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="track-item" data-track="3">
+                  <span class="track-number">03</span>
+                  <span><strong>Warning</strong><small>Warning voice</small></span>
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="track-item" data-track="4">
+                  <span class="track-number">04</span>
+                  <span><strong>Moving Forward</strong><small>Movement voice</small></span>
+                  <i class="fa-solid fa-play"></i>
+                </button>
+                <button class="track-item" data-track="5">
+                  <span class="track-number">05</span>
+                  <span><strong>Shutdown</strong><small>Shutdown voice</small></span>
+                  <i class="fa-solid fa-play"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAMERA -->
+        <section class="page" id="camera">
+          <div class="section-intro">
+            <span class="eyebrow">LIVE MONITORING</span>
+            <h2>Camera Monitoring</h2>
+            <p>View the live camera feed from your robot.</p>
+          </div>
+
+          <div class="panel camera-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Live Camera Feed</h3>
+                <p>ESP32-CAM AI Thinker</p>
+              </div>
+              <span class="mini-status" id="cameraStatus">OFFLINE</span>
+            </div>
+
+            <div class="camera-frame">
+              <div class="camera-placeholder" id="cameraPlaceholder">
+                <i class="fa-solid fa-video-slash"></i>
+                <strong>Camera is not connected</strong>
+                <span>Connect your ESP32-CAM to view the live stream.</span>
+              </div>
+              <img id="cameraStream" alt="Robot live camera stream">
+            </div>
+
+            <div class="camera-actions">
+              <button class="primary-btn" id="connectCamera">
+                <i class="fa-solid fa-plug"></i> Connect Camera
+              </button>
+              <button class="secondary-btn" id="snapshotCamera">
+                <i class="fa-solid fa-camera"></i> Snapshot
+              </button>
+              <button class="secondary-btn" id="fullscreenCamera">
+                <i class="fa-solid fa-expand"></i> Fullscreen
+              </button>
+            </div>
+            <p class="control-note">Camera stream requires the ESP32-CAM to be online and accessible on your network.</p>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+          <div class="section-intro">
+            <span class="eyebrow">SYSTEM CONFIGURATION</span>
+            <h2>Settings</h2>
+            <p>Configure the connection addresses for your hardware.</p>
+          </div>
+
+          <div class="panel settings-panel">
+            <h3><i class="fa-solid fa-wifi blue-text"></i> ESP32 Connection</h3>
+            <label for="wsUrl">WebSocket URL</label>
+            <input class="text-input" id="wsUrl" value="ws://192.168.4.1/ws" placeholder="ws://192.168.4.1/ws">
+            <p class="input-help">Example only. Use the WebSocket address configured in your ESP32 firmware.</p>
+            <button class="primary-btn" id="saveConnection">Save & Connect</button>
+
+            <div class="settings-divider"></div>
+
+            <h3><i class="fa-solid fa-camera purple-text"></i> ESP32-CAM Connection</h3>
+            <label for="cameraUrl">Camera Stream URL</label>
+            <input class="text-input" id="cameraUrl" value="http://192.168.4.2:81/stream" placeholder="http://camera-ip:81/stream">
+            <label for="snapshotUrl">Snapshot URL</label>
+            <input class="text-input" id="snapshotUrl" value="http://192.168.4.2/capture" placeholder="http://camera-ip/capture">
+            <button class="primary-btn" id="saveCamera">Save Camera Settings</button>
+
+            <div class="settings-divider"></div>
+
+            <div class="notice">
+              <i class="fa-solid fa-circle-info"></i>
+              <p>These are example IP addresses. Replace them with the actual IP addresses assigned to your ESP32 and ESP32-CAM.</p>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
